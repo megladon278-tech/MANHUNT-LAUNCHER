@@ -1,0 +1,39 @@
+{
+  "name": "manhunt-desktop",
+  "version": "1.0.0",
+  "description": "MANHUNT standalone desktop edition",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "com.manhunt.desktop",
+    "productName": "MANHUNT",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "index.html",
+      "manhunt.html",
+      "chapter2.html",
+      "package.json",
+      "README-DESKTOP.txt"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "MANHUNT-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "MANHUNT"
+    }
+  }
+}
